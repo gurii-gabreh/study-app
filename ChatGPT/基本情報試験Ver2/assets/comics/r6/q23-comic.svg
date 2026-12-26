@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 1040" width="780" height="1040">
+<style>text{font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;fill:#203050}.title{font-weight:bold;font-size:48px}.step{font-size:28px;font-weight:bold}.big{font-weight:900;font-size:64px}.mini{font-size:24px}.num{font-weight:800;font-size:43px;fill:white}</style>
+<rect width="780" height="1040" fill="#fffefa"/>
+<text class="title" x="390" y="70" text-anchor="middle">送信時間の求め方</text>
+<text x="390" y="110" font-size="25" text-anchor="middle" fill="#6b7280">第23問・解説漫画</text>
+<rect x="30" y="140" rx="32" width="720" height="192" fill="#fff0f0" stroke="#f2a5b2" stroke-width="4"/>
+<circle cx="94" cy="203" r="40" fill="#e65e72"/><text class="num" text-anchor="middle" x="94" y="219">1</text>
+<text class="step" x="152" y="202">まず単位をそろえる！</text>
+<text class="mini" x="156" y="245">1バイト = 8ビット</text>
+<text class="big" x="390" y="306" text-anchor="middle" fill="#b91c1c">100 × 8 = 800Mビット</text>
+<text x="390" y="368" font-size="38" text-anchor="middle">↓</text>
+<rect x="30" y="395" rx="32" width="720" height="192" fill="#efffe9" stroke="#a2d998" stroke-width="4"/>
+<circle cx="94" cy="458" r="40" fill="#40a17f"/><text class="num" text-anchor="middle" x="94" y="474">2</text>
+<text class="step" x="152" y="457">使える速さは75%！</text>
+<text class="mini" x="156" y="501">10Mビット/秒の回線でも…</text>
+<text class="big" x="390" y="560" text-anchor="middle" fill="#047857">10 × 0.75 = 7.5</text>
+<text x="390" y="622" font-size="38" text-anchor="middle">↓</text>
+<rect x="30" y="650" rx="32" width="720" height="192" fill="#eaf2ff" stroke="#99c0ff" stroke-width="4"/>
+<circle cx="94" cy="712" r="40" fill="#396fc4"/><text class="num" text-anchor="middle" x="94" y="727">3</text>
+<text class="step" x="152" y="713">時間 = 量 ÷ 速さ</text>
+<text class="mini" x="156" y="757">800Mビット ÷ 7.5Mビット/秒</text>
+<text class="big" x="390" y="820" text-anchor="middle" fill="#1e40af">約106.7秒</text>
+<rect x="30" y="875" rx="32" width="720" height="134" fill="#fff2c9" stroke="#ecc055" stroke-width="4"/>
+<text x="85" y="940" font-size="50">🏁</text>
+<text class="big" x="395" y="945" text-anchor="middle" fill="#b45309">正解：エ 107秒</text>
+<text x="390" y="986" font-size="24" text-anchor="middle">覚える順：×8 → ×75% → 割る！</text>
+</svg>
