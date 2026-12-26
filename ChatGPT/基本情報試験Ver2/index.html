@@ -14,6 +14,7 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 .quiz{margin-top:22px}.quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.shuffle{background:#f2f5fb;border:1px solid var(--line);border-radius:9px;padding:9px 12px}.quiz-note{font-size:12px;color:var(--muted);margin:0 0 12px}.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:white;border-radius:11px;padding:13px 15px;min-height:62px}.choice:hover:not(:disabled){border-color:#92b7fc}.choice.selected{border-color:#2563eb;background:#edf4ff}.choice:disabled{cursor:default}.letter{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:9px;background:#e6edf8;font-weight:800}.choice.selected .letter{background:#2563eb;color:white}
 .primary{border:0;background:#2563eb;color:white;border-radius:10px;padding:13px 22px;font-weight:800;margin-top:15px}.primary:disabled{opacity:.45;cursor:not-allowed}.result{margin-top:24px;border-top:2px dashed var(--line);padding-top:20px}.result[hidden]{display:none}.result-box{padding:18px;border-radius:11px;background:#e9f9ee;border:1px solid #a4ddb4}.result-box.wrong{background:#fff0ee;border-color:#ffc2bd}.result-box h3{margin:0 0 5px;font-size:21px}.comic{margin:22px 0}.comic h3{font-size:19px}.comic img{max-width:100%;display:block;margin:auto;border-radius:13px;border:1px solid var(--line);background:white}.points{padding:16px 24px;background:#f8faff;border-radius:11px;line-height:1.9}.small{font-size:12px;color:var(--muted)}.stats{font-size:13px;color:#eaf1ff}
 @media(max-width:730px){.cols{grid-template-columns:1fr}.sidebar{padding:12px}.sidebar h2{margin-bottom:8px}.question-item{margin-bottom:6px}header{padding:20px}.layout{margin-top:16px}}
+[hidden]{display:none!important}.test-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.test-status{padding:14px 18px;margin:0 0 16px;border-radius:12px;border:1px solid #a4c3ff;background:#e9f0ff;color:#183a70;font-weight:700}.test-controls .primary{margin:0}.test-controls button:disabled,.question-item:disabled{opacity:.55;cursor:default}.result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.next{background:#163c89}
 </style>
 </head>
 <body>
@@ -28,16 +29,18 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 <label>年度<select id="year"><option value="all">全年度</option></select></label>
 <label>分野<select id="category"><option value="all">全分野</option></select></label>
 <label>検索<input id="search" placeholder="問題番号・キーワード"></label>
+<div class="test-controls"><button type="button" id="start-test" class="primary" disabled>年度別テスト開始</button><button type="button" id="exit-test" class="shuffle" hidden>テストを終了</button></div>
 </div>
+<div id="test-status" class="test-status" role="status" hidden></div>
 <div class="cols">
 <aside class="panel sidebar"><h2>問題一覧 <span id="count"></span></h2><div id="list"></div></aside>
 <main class="panel viewer">
 <div class="eyebrow" id="badge"></div><h2 id="title"></h2><p class="summary" id="summary"></p>
-<section class="source"><h3>問題文・選択肢（元画像）</h3>
+<section class="source"><h3>問題文</h3>
 <figure><img id="question-image" alt="元の問題文と選択肢の画像" hidden></figure>
 <div class="missing" id="missing" hidden>元画像はまだGitHubにアップロードされていません。ページの機能は使えますが、元画像を表示するには assets/questions/ に保存する必要があります。</div>
 <p id="prompt" class="prompt-text"></p>
-<p class="source-note">元画像の選択肢は元の順番のまま。下の回答ボタンだけをランダムに並べます。</p>
+<p class="source-note" id="source-note">元画像の選択肢は元の順番のまま。下の回答ボタンだけをランダムに並べます。</p>
 </section>
 <section class="quiz">
 <div class="quiz-head"><h3>回答を選ぶ</h3><button type="button" id="shuffle" class="shuffle">↻ 選択肢を並べ替える</button></div>
@@ -47,9 +50,9 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 </section>
 <section id="result" class="result" hidden>
 <div id="result-box" class="result-box"><h3 id="result-status"></h3><strong id="correct"></strong></div>
-<div class="comic"><h3>📖 最初に作成した漫画図解</h3><img id="comic-image" alt="最初に作成した送信時間の漫画図解"><p class="small" id="comic-pending" hidden>漫画の元画像（q23-comic.png）はGitHubにまだアップロードされていません。画像登録後、自動でここに表示されます。</p></div>
+<div class="comic"><h3>📖 漫画図解</h3><img id="comic-image" alt="問題の漫画図解"><p class="small" id="comic-pending" hidden>漫画の元画像はまだ登録されていません。</p></div>
 <ol id="explanation" class="points"></ol>
-<button id="retry" class="primary" type="button">もう一度挑戦する</button>
+<div class="result-actions"><button id="retry" class="primary" type="button">もう一度挑戦する</button><button id="next" class="primary next" type="button">次の問題 →</button></div>
 </section>
 </main>
 </div>
@@ -62,20 +65,31 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 const qs=Array.isArray(window.FE_V2_QUESTIONS)?window.FE_V2_QUESTIONS:[];
 const key="study-app-fe-version2-answers";
 let history={};try{history=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){history={};}
-let current=null,selected=null,shuffled=[],answered=false;
+let current=null,selected=null,shuffled=[],answered=false,test=null;
 const el=id=>document.getElementById(id);
 function shuffle(arr){const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function stats(){const attempted=qs.filter(q=>history[q.id]?.attempts>0);const ok=attempted.filter(q=>history[q.id].lastCorrect).length;el("stats").textContent="収録 "+qs.length+" 問 · 回答済み "+attempted.length+" 問 · 直近の正答率 "+(attempted.length?Math.round(ok/attempted.length*100)+"%":"—");}
 function filters(){for(const yr of [...new Set(qs.map(q=>q.year))].sort((a,b)=>b-a)){const q=qs.find(q=>q.year===yr);const o=document.createElement("option");o.value=String(yr);o.textContent=q.yearLabel;el("year").append(o);}for(const cat of [...new Set(qs.map(q=>q.category))].sort()){const o=document.createElement("option");o.value=cat;o.textContent=cat;el("category").append(o);}}
 function visible(){const year=el("year").value,cat=el("category").value,search=el("search").value.trim().toLowerCase();return qs.filter(q=>(year==="all"||String(q.year)===year)&&(cat==="all"||q.category===cat)&&(!search||[q.yearLabel,String(q.number),q.category,q.title,q.summary].join(" ").toLowerCase().includes(search))).sort((a,b)=>b.year-a.year||a.number-b.number);}
-function renderList(){const a=el("list");a.replaceChildren();const items=visible();el("count").textContent="("+items.length+")";for(const q of items){const b=document.createElement("button");b.className="question-item"+(current?.id===q.id?" active":"");b.type="button";const main=document.createElement("strong");main.textContent=q.yearLabel+"　第"+q.number+"問";const sub=document.createElement("small");sub.textContent=q.title+(history[q.id]?.attempts?(history[q.id].lastCorrect?"　✓ 正解済":"　↻ 要復習"):"");b.append(main,sub);b.onclick=()=>choose(q);a.append(b);}if(!items.length){a.textContent="該当する問題がありません。";}}
+function renderList(){const a=el("list");a.replaceChildren();const items=visible();el("count").textContent="("+items.length+")";for(const q of items){const b=document.createElement("button");b.className="question-item"+(current?.id===q.id?" active":"");b.type="button";const main=document.createElement("strong");main.textContent=q.yearLabel+"　第"+q.number+"問";const sub=document.createElement("small");sub.textContent=q.title+(history[q.id]?.attempts?(history[q.id].lastCorrect?"　✓ 正解済":"　↻ 要復習"):"");b.append(main,sub);b.disabled=!!test;b.onclick=()=>{if(!test)choose(q);};a.append(b);}if(!items.length){a.textContent="該当する問題がありません。";}}
 function drawChoices(){const wrap=el("choices");wrap.replaceChildren();for(const opt of shuffled){const b=document.createElement("button");b.type="button";b.className="choice"+(opt.id===selected?" selected":"");b.disabled=answered;b.setAttribute("aria-pressed",String(selected===opt.id));const letter=document.createElement("span");letter.className="letter";letter.textContent=opt.id;const txt=document.createElement("span");txt.textContent=opt.text;b.append(letter,txt);b.onclick=()=>gradeAnswer(opt.id);wrap.append(b);}}
-function restart(){selected=null;answered=false;shuffled=shuffle(current.choices);el("shuffle").disabled=false;el("result").hidden=true;el("comic-image").removeAttribute("src");drawChoices();}
-function choose(q){current=q;el("badge").textContent=q.yearLabel+" · "+q.category;el("title").textContent="第"+q.number+"問　"+q.title;el("summary").textContent=q.summary;el("prompt").textContent=q.questionText||"";const img=el("question-image"),missing=el("missing");img.hidden=true;missing.hidden=true;img.onload=()=>{if(current?.id===q.id){img.hidden=false;missing.hidden=true;}};img.onerror=()=>{if(current?.id===q.id){img.hidden=true;missing.hidden=false;}};img.src=q.originalImage;restart();renderList();if(location.hash.slice(1)!==q.id)window.history.replaceState(null,"","#"+q.id);}
-function gradeAnswer(chosen){if(!current||answered)return;selected=chosen;answered=true;const ok=selected===current.correctId;const prev=history[current.id]||{attempts:0};history[current.id]={attempts:prev.attempts+1,lastCorrect:ok,lastSelected:selected};try{localStorage.setItem(key,JSON.stringify(history));}catch(e){};stats();renderList();drawChoices();el("shuffle").disabled=true;el("result-status").textContent=ok?"✅ 正解！":"❌ 不正解。漫画で復習しましょう";el("result-box").classList.toggle("wrong",!ok);const right=current.choices.find(c=>c.id===current.correctId);el("correct").textContent="正解："+right.id+"（"+right.text+"）";const ci=el("comic-image"),pending=el("comic-pending");pending.hidden=true;ci.hidden=false;ci.onerror=()=>{ci.hidden=true;pending.hidden=false;};ci.onload=()=>{ci.hidden=false;pending.hidden=true;};ci.src=current.comicImage;const list=el("explanation");list.replaceChildren();for(const s of current.explanation){const li=document.createElement("li");li.textContent=s;list.append(li);}el("result").hidden=false;el("result").scrollIntoView({behavior:"smooth",block:"start"});}
+function restart(){if(current.originalAfterAnswer){el("question-image").hidden=true;el("missing").hidden=true;el("source-note").textContent="正解が含まれる元画像は回答後に表示します。";}selected=null;answered=false;shuffled=shuffle(current.choices);el("shuffle").disabled=false;el("result").hidden=true;el("comic-image").removeAttribute("src");drawChoices();}
+function choose(q){current=q;el("badge").textContent=q.yearLabel+" · "+q.category;el("title").textContent="第"+q.number+"問　"+q.title;el("summary").textContent=q.summary;el("prompt").textContent=q.questionText||"";const img=el("question-image"),missing=el("missing");img.hidden=true;missing.hidden=true;img.onload=()=>{if(current?.id===q.id&&(!q.originalAfterAnswer||answered)){img.hidden=false;missing.hidden=true;}};img.onerror=()=>{if(current?.id===q.id&&(!q.originalAfterAnswer||answered)){img.hidden=true;missing.hidden=false;}};el("source-note").textContent=q.originalAfterAnswer?"正解が含まれる元画像は回答後に表示します。":"元画像の選択肢は元の順番のまま。下の回答ボタンだけをランダムに並べます。";if(q.originalAfterAnswer)img.removeAttribute("src");else img.src=q.originalImage;restart();renderList();updateTest();if(location.hash.slice(1)!==q.id)window.history.replaceState(null,"","#"+q.id);}
+function gradeAnswer(chosen){if(!current||answered)return;selected=chosen;answered=true;const ok=selected===current.correctId;if(test&&!test.finished)test.answers[current.id]=ok;if(current.originalAfterAnswer){el("source-note").textContent="元画像（以前の回答・正解を含みます）";el("question-image").src=current.originalImage;}const prev=history[current.id]||{attempts:0};history[current.id]={attempts:prev.attempts+1,lastCorrect:ok,lastSelected:selected};try{localStorage.setItem(key,JSON.stringify(history));}catch(e){};stats();renderList();drawChoices();el("shuffle").disabled=true;el("result-status").textContent=ok?"✅ 正解！":"❌ 不正解。漫画で復習しましょう";el("result-box").classList.toggle("wrong",!ok);const right=current.choices.find(c=>c.id===current.correctId);el("correct").textContent="正解："+right.id+"（"+right.text+"）";const ci=el("comic-image"),pending=el("comic-pending");pending.hidden=true;ci.hidden=false;ci.onerror=()=>{ci.hidden=true;pending.hidden=false;};ci.onload=()=>{ci.hidden=false;pending.hidden=true;};ci.src=current.comicImage;const list=el("explanation");list.replaceChildren();for(const s of current.explanation){const li=document.createElement("li");li.textContent=s;list.append(li);}el("result").hidden=false;updateTest();el("result").scrollIntoView({behavior:"smooth",block:"start"});}
 el("shuffle").onclick=()=>{if(current&&!answered)restart();};
-el("retry").onclick=()=>{restart();document.querySelector(".quiz").scrollIntoView({behavior:"smooth",block:"start"});};
-for(const id of ["year","category","search"])el(id).addEventListener("input",renderList);
+function nextQuestion(){if(test)return test.items[test.index+1];return visible().find(q=>q.year===current.year&&q.number>current.number);}
+function updateTest(){
+ const active=!!test;for(const id of ["year","category","search"])el(id).disabled=active;
+ el("start-test").hidden=active;el("start-test").disabled=el("year").value==="all";
+ el("exit-test").hidden=!active;el("retry").hidden=active;el("test-status").hidden=!active;
+ if(active){const n=Object.keys(test.answers).length,ok=Object.values(test.answers).filter(Boolean).length;el("test-status").textContent=test.finished?test.label+" テスト結果： "+ok+" / "+test.items.length+" 問正解（"+Math.round(ok/test.items.length*100)+"%）":test.label+" テスト中 · "+(test.index+1)+" / "+test.items.length+" 問 · 回答済み "+n+" 問";el("exit-test").textContent=test.finished?"復習モードへ戻る":"テストを終了";}
+ const next=el("next");next.disabled=!current||(!active&&!nextQuestion())||!!test?.finished;next.textContent=active&&!nextQuestion()?(test.finished?"テスト終了":"テスト結果を見る →"):!active&&!nextQuestion()?"年度の最終問題":"次の問題 →";
+}
+el("start-test").onclick=()=>{const yr=el("year").value;if(yr==="all"||test)return;const items=qs.filter(q=>String(q.year)===yr).sort((a,b)=>a.number-b.number);if(!items.length)return;el("category").value="all";el("search").value="";test={items,index:0,answers:{},label:items[0].yearLabel,finished:false};choose(items[0]);document.querySelector(".viewer").scrollIntoView({behavior:"smooth",block:"start"});};
+el("exit-test").onclick=()=>{if(!test)return;test=null;renderList();updateTest();};
+el("next").onclick=()=>{if(!answered||!current||test?.finished)return;const next=nextQuestion();if(test){if(!next){test.finished=true;updateTest();el("test-status").scrollIntoView({behavior:"smooth",block:"center"});return;}test.index++;}if(next){choose(next);document.querySelector(".viewer").scrollIntoView({behavior:"smooth",block:"start"});}};
+el("retry").onclick=()=>{if(test)return;restart();document.querySelector(".quiz").scrollIntoView({behavior:"smooth",block:"start"});};
+for(const id of ["year","category","search"])el(id).addEventListener("input",()=>{const items=visible();if(items.length&&!items.some(q=>q.id===current?.id))choose(items[0]);else{renderList();updateTest();}});
 filters();stats();const first=qs.find(q=>q.id===location.hash.slice(1))||qs[0];if(first)choose(first);else{el("title").textContent="問題がまだ登録されていません";renderList();}
 })();
 </script>
