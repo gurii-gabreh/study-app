@@ -389,5 +389,44 @@ window.FE_V2_QUESTIONS = [
       "Node.jsとMySQLの例：SELECT * FROM users WHERE id = ? のようにSQLを作成し、利用者の入力値を別途バインドする。",
       "覚え方：SQL命令と入力データを分ける。"
     ]
+  },
+  {
+    "id": "r6-q34",
+    "year": 2024,
+    "yearLabel": "令和6年度",
+    "number": 34,
+    "category": "システム開発",
+    "title": "UMLのシーケンス図",
+    "summary": "オブジェクト間のメッセージのやり取りを時系列で表す図。",
+    "questionText": "UML2.0において，オブジェクト間の相互作用を時系列に表す図はどれか。",
+    "originalImage": "./assets/questions/r6/q34-original.png",
+    "comicImage": "./assets/comics/r6/q34-comic.png",
+    "choices": [
+      {
+        "id": "ア",
+        "text": "アクティビティ図"
+      },
+      {
+        "id": "イ",
+        "text": "コンポーネント図"
+      },
+      {
+        "id": "ウ",
+        "text": "シーケンス図"
+      },
+      {
+        "id": "エ",
+        "text": "状態遷移図"
+      }
+    ],
+    "correctId": "ウ",
+    "explanation": [
+      "ウ：正解。シーケンス図はオブジェクト間のメッセージのやり取りを時系列で表す図。縦方向が時間の流れを示す。",
+      "ア：アクティビティ図は処理や業務の流れを表す。",
+      "イ：コンポーネント図はシステムの構成部品と依存関係を表す。",
+      "エ：状態遷移図は状態の変化とそのきっかけを表す。",
+      "ServiceNowの例：申請者→ServiceNow（申請）、ServiceNow→承認者（承認依頼）、承認者→ServiceNow（承認）、ServiceNow→申請者（結果通知）を時系列に表す。",
+      "覚え方：シーケンス＝順序。"
+    ]
   }
 ];
