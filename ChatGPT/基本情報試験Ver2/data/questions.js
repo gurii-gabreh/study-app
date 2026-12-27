@@ -273,5 +273,43 @@ window.FE_V2_QUESTIONS = [
       "例えば、ネットワークのセキュリティ事故が工場の生産停止につながる可能性がある。機器管理だけでなく、取引先との連携なども考える。",
       "参考：経済産業省 CPSF概要 https://www.meti.go.jp/policy/netsecurity/wg1/cpsf_ver1.o_gaiyou.pdf"
     ]
+  },
+  {
+    "id": "r6-q31",
+    "year": 2024,
+    "yearLabel": "令和6年度",
+    "number": 31,
+    "category": "セキュリティ",
+    "title": "フォールスネガティブ（偽陰性）",
+    "summary": "感染しているファイルを感染していないと誤判定する偽陰性を理解する。",
+    "questionText": "マルウェア対策ソフトでのフォールスネガティブに該当するものはどれか。",
+    "originalImage": "./assets/questions/r6/q31-original.png",
+    "comicImage": "./assets/comics/r6/q31-comic.png",
+    "choices": [
+      {
+        "id": "ア",
+        "text": "マルウェアに感染していないファイルを，マルウェアに感染していないと判断する。"
+      },
+      {
+        "id": "イ",
+        "text": "マルウェアに感染していないファイルを，マルウェアに感染していると判断する。"
+      },
+      {
+        "id": "ウ",
+        "text": "マルウェアに感染しているファイルを，マルウェアに感染していないと判断する。"
+      },
+      {
+        "id": "エ",
+        "text": "マルウェアに感染しているファイルを，マルウェアに感染していると判断する。"
+      }
+    ],
+    "correctId": "ウ",
+    "explanation": [
+      "ウ：正解。マルウェアに感染しているのに感染していないと判断するのは偽陰性（False Negative、FN）。危険なものを見逃してしまう。",
+      "ア：真陰性（True Negative、TN）。未感染のファイルを正しく未感染と判定する。",
+      "イ：偽陽性（False Positive、FP）。安全なファイルを感染と誤判定する。",
+      "エ：真陽性（True Positive、TP）。感染しているファイルを正しく感染と判定する。",
+      "覚え方：False＝誤判定、Negative＝陰性（感染なしと判定）、Positive＝陽性（感染ありと判定）。"
+    ]
   }
 ];
