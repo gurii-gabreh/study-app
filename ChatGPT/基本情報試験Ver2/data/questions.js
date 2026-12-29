@@ -5,10 +5,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 23,
     "category": "ネットワーク",
-    "title": "通信速度と送信時間",
-    "summary": "10Mビット/秒の回線で100Mバイトを送る。伝送効率75％のとき何秒必要か。",
     "questionText": "10Mビット/秒の回線を用いて100Mバイトのファイルを送信するとき、伝送におよそ何秒掛かるか。回線の伝送効率は75％とし、1Mビット＝10⁶ビットとする。",
-    "originalImage": "./assets/questions/r6/q23-original.webp",
     "comicImage": "./assets/comics/r6/q23-comic.png",
     "choices": [
       {
@@ -41,11 +38,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 24,
     "category": "ネットワーク",
-    "title": "LAN間接続装置",
-    "summary": "リピータ・ブリッジ・ルータ・ゲートウェイの役割を区別する。",
     "questionText": "LAN間接続装置に関する記述のうち、適切なものはどれか。",
-    "originalImage": "./assets/questions/r6/q24-original.webp",
-    "originalAfterAnswer": true,
     "comicImage": "./assets/comics/r6/q24-comic.png",
     "choices": [
       {
@@ -81,10 +74,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 25,
     "category": "ネットワーク",
-    "title": "ブロードキャストアドレス",
-    "summary": "サブネットマスクから同じネットワークの全端末へ送信するアドレスを求める。",
     "questionText": "IPアドレスが192.168.0.xでサブネットマスクが255.255.255.0のTCP/IPネットワークで、ブロードキャストアドレスはどれか。",
-    "originalImage": "./assets/questions/r6/q25-original.webp",
     "comicImage": "./assets/comics/r6/q25-comic.png",
     "choices": [
       {
@@ -120,10 +110,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 26,
     "category": "ネットワーク",
-    "title": "電子メールの通信プロトコル",
-    "summary": "電子メール送信・受信に用いるSMTP、POP3、IMAP4の役割を区別する。",
     "questionText": "PCを使って電子メールの送受信を行う際に、電子メールの送信とメールサーバからの電子メールの受信に使用するプロトコルの組合せとして、適切なものはどれか。",
-    "originalImage": "./assets/questions/r6/q26-original.webp",
     "comicImage": "./assets/comics/r6/q26-comic.png",
     "choices": [
       {
@@ -160,10 +147,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 27,
     "category": "セキュリティ",
-    "title": "割れ窓理論",
-    "summary": "小さな不正やルール違反の放置が、さらに大きな違反につながり得るという理論を理解する。",
     "questionText": "軽微な不正や犯罪を放置することによって、より大きな不正や犯罪が誘発されるという理論はどれか。",
-    "originalImage": "./assets/questions/r6/q27-original.webp",
     "comicImage": "./assets/comics/r6/q27-comic.png",
     "choices": [
       {
@@ -199,11 +183,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 28,
     "category": "セキュリティ",
-    "title": "エンベロープ暗号化",
-    "summary": "データを暗号化する鍵を別の鍵で暗号化して保護する方式。",
     "questionText": "エンベロープ暗号化の説明はどれか。",
-    "originalImage": "./assets/questions/r6/q28-original.webp",
-    "originalAfterAnswer": true,
     "comicImage": "./assets/comics/r6/q28-comic.png",
     "choices": [
       {
@@ -239,11 +219,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 29,
     "category": "セキュリティ",
-    "title": "サイバー・フィジカル・セキュリティ対策フレームワーク",
-    "summary": "新たな産業社会のリスクを捉えてセキュリティ対策の全体像を整理するCPSFの目的。",
     "questionText": "経済産業省が“サイバー・フィジカル・セキュリティ対策フレームワーク（Version1.0）”を策定した主な目的の一つはどれか。",
-    "originalImage": "./assets/questions/r6/q29-original.webp",
-    "originalAfterAnswer": true,
     "comicImage": "./assets/comics/r6/q29-comic.png",
     "choices": [
       {
@@ -280,10 +256,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 31,
     "category": "セキュリティ",
-    "title": "フォールスネガティブ（偽陰性）",
-    "summary": "感染しているファイルを感染していないと誤判定する偽陰性を理解する。",
     "questionText": "マルウェア対策ソフトでのフォールスネガティブに該当するものはどれか。",
-    "originalImage": "./assets/questions/r6/q31-original.png",
     "comicImage": "./assets/comics/r6/q31-comic.png",
     "choices": [
       {
@@ -318,10 +291,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 32,
     "category": "セキュリティ",
-    "title": "ステガノグラフィ",
-    "summary": "秘密情報の存在自体を画像などのデータの中に隠す技術。",
     "questionText": "ステガノグラフィはどれか。",
-    "originalImage": "./assets/questions/r6/q32-original.png",
     "comicImage": "./assets/comics/r6/q32-comic.png",
     "choices": [
       {
@@ -356,10 +326,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 33,
     "category": "セキュリティ",
-    "title": "SQLインジェクション対策",
-    "summary": "SQL命令文と入力データを分離し、プレースホルダに値をバインドする。",
     "questionText": "SQLインジェクションの対策として，有効なものはどれか。",
-    "originalImage": "./assets/questions/r6/q33-original.png",
     "comicImage": "./assets/comics/r6/q33-comic.png",
     "choices": [
       {
@@ -396,10 +363,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 34,
     "category": "システム開発",
-    "title": "UMLのシーケンス図",
-    "summary": "オブジェクト間のメッセージのやり取りを時系列で表す図。",
     "questionText": "UML2.0において，オブジェクト間の相互作用を時系列に表す図はどれか。",
-    "originalImage": "./assets/questions/r6/q34-original.png",
     "comicImage": "./assets/comics/r6/q34-comic.png",
     "choices": [
       {
@@ -435,10 +399,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 36,
     "category": "システム開発",
-    "title": "状態遷移図",
-    "summary": "状態変化のきっかけと動作を表す図。",
     "questionText": "要求の分析・設計時に使用する状態遷移図の説明として，適切なものはどれか。",
-    "originalImage": "./assets/questions/r6/q36-original.png",
     "comicImage": "./assets/comics/r6/q36-comic.png",
     "choices": [
       {
@@ -474,10 +435,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 37,
     "category": "システム開発",
-    "title": "マッシュアップ",
-    "summary": "複数の公開サービスを組み合わせて新しいサービスを提供する。",
     "questionText": "マッシュアップに該当するものはどれか。",
-    "originalImage": "./assets/questions/r6/q37-original.png",
     "comicImage": "./assets/comics/r6/q37-comic.png",
     "choices": [
       {
@@ -513,10 +471,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 38,
     "category": "システム開発",
-    "title": "スタブとドライバ",
-    "summary": "トップダウン結合テストでは下位モジュールの代替にスタブを使う。",
     "questionText": "階層構造のモジュール群から成るソフトウェアの結合テストを，上位のモジュールから行う。この場合に使用する，下位のモジュールの代替となるテスト用のモジュールはどれか。",
-    "originalImage": "./assets/questions/r6/q38-original.png",
     "comicImage": "./assets/comics/r6/q38-comic.png",
     "choices": [
       {
@@ -552,10 +507,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 39,
     "category": "システム開発",
-    "title": "デイリースクラム",
-    "summary": "毎日15分で進捗を確認し作業計画を調整するスクラムイベント。",
     "questionText": "アジャイル開発手法の一つであるスクラムで定義され，スプリントで実施するイベントのうち，毎日決まった時間に決まった場所で行い，開発チームの全員が前回からの進捗状況や今後の作業計画を共有するものはどれか。",
-    "originalImage": "./assets/questions/r6/q39-original.png",
     "comicImage": "./assets/comics/r6/q39-comic.png",
     "choices": [
       {
@@ -591,10 +543,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 40,
     "category": "システム開発",
-    "title": "リファクタリング",
-    "summary": "外部から見た振る舞いを変えずに内部構造を改善して保守性を高める。",
     "questionText": "ソフトウェアのリファクタリングの説明はどれか。",
-    "originalImage": "./assets/questions/r6/q40-original.png",
     "comicImage": "./assets/comics/r6/q40-comic.png",
     "choices": [
       {
@@ -630,10 +579,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 41,
     "category": "プロジェクトマネジメント",
-    "title": "コンティンジェンシー計画",
-    "summary": "あらかじめ定めた条件が成立した場合に実行する対応策を決めておく。",
     "questionText": "プロジェクトのコンティンジェンシー計画において決定することとして，適切なものはどれか。",
-    "originalImage": "./assets/questions/r6/q41-original.png",
     "comicImage": "./assets/comics/r6/q41-comic.png",
     "choices": [
       {
@@ -669,10 +615,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 43,
     "category": "サービスマネジメント",
-    "title": "コールドスタート",
-    "summary": "障害時に更新前後のコピーによる復旧前処理をせず、初期状態から起動する。",
     "questionText": "システム障害が発生したときにシステムを初期状態に戻して再開する方法であり，更新前コピー又は更新後コピーの前処理を伴わないシステム開始のことであって，初期プログラムロードとも呼ばれるものはどれか。",
-    "originalImage": "./assets/questions/r6/q43-original.png",
     "comicImage": "./assets/comics/r6/q43-comic.png",
     "choices": [
       {
@@ -708,10 +651,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 45,
     "category": "システム監査",
-    "title": "内部統制・統制活動",
-    "summary": "発注と検収の担当者を分ける職務分掌は統制活動に該当する。",
     "questionText": "金融庁“財務報告に係る内部統制の評価及び監査の基準（令和5年）”に基づいて，内部統制の基本的要素を，統制環境，リスクの評価と対応，統制活動，情報と伝達，モニタリング，ITへの対応の六つに分類したときに，統制活動に該当するものはどれか。",
-    "originalImage": "./assets/questions/r6/q45-original.png",
     "comicImage": "./assets/comics/r6/q45-comic.png",
     "choices": [
       {
@@ -748,10 +688,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 46,
     "category": "システム戦略",
-    "title": "IT投資マネジメント",
-    "summary": "戦略マネジメントは企業全体のIT投資の最適化を目指す。",
     "questionText": "IT投資マネジメントを，プロジェクト単位での最適化を目的とする個別プロジェクトマネジメントと企業レベルの最適化を目的とする戦略マネジメントの二つに分類した場合，戦略マネジメントでの実施項目はどれか。",
-    "originalImage": "./assets/questions/r6/q46-original.png",
     "comicImage": "./assets/comics/r6/q46-comic.png",
     "choices": [
       {
@@ -787,10 +724,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 48,
     "category": "経営戦略",
-    "title": "コアコンピタンス",
-    "summary": "他社との競争優位の源となる中核的な経営資源と企業能力。",
     "questionText": "コアコンピタンスを説明したものはどれか。",
-    "originalImage": "./assets/questions/r6/q48-original.png",
     "comicImage": "./assets/comics/r6/q48-comic.png",
     "choices": [
       {
@@ -826,10 +760,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 50,
     "category": "経営戦略",
-    "title": "コンバージョン率（CVR）",
-    "summary": "アクセス者のうち、購入などの成果に至った人の割合。",
     "questionText": "サイトアクセス者の総人数に対して，最終成果である商品やサービスの購入に至る人数の割合を高める目的でショッピングサイトの画面デザインを見直すことにした。効果を測るために，見直し前後で比較すべき，効果を直接示す値はどれか。",
-    "originalImage": "./assets/questions/r6/q50-original.png",
     "comicImage": "./assets/comics/r6/q50-comic.png",
     "choices": [
       {
@@ -864,10 +795,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 51,
     "category": "経営戦略",
-    "title": "CRM（顧客関係管理）",
-    "summary": "顧客情報を共有し、顧客満足度と顧客ロイヤルティを向上させる。",
     "questionText": "CRMを説明したものはどれか。",
-    "originalImage": "./assets/questions/r6/q51-original.png",
     "comicImage": "./assets/comics/r6/q51-comic.png",
     "choices": [
       {
@@ -903,10 +831,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 52,
     "category": "経営戦略",
-    "title": "ファウンドリとファブレス",
-    "summary": "ファウンドリは半導体の製造を複数企業から専門に請け負う。",
     "questionText": "半導体産業において，ファブレス企業と比較したファウンドリ企業のビジネスモデルの特徴として，適切なものはどれか。",
-    "originalImage": "./assets/questions/r6/q52-original.png",
     "comicImage": "./assets/comics/r6/q52-comic.png",
     "choices": [
       {
@@ -942,10 +867,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 53,
     "category": "ビジネスインダストリ",
-    "title": "XBRL（財務報告の共通言語）",
-    "summary": "財務・経営・投資などの事業報告を標準化したXMLベースの言語。",
     "questionText": "XBRLを説明したものはどれか。",
-    "originalImage": "./assets/questions/r6/q53-original.png",
     "comicImage": "./assets/comics/r6/q53-comic.png",
     "choices": [
       {
@@ -981,10 +903,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 54,
     "category": "ビジネスインダストリ",
-    "title": "MRP（資材所要量計画）",
-    "summary": "基準生産計画と部品表・在庫情報を基に、必要な資材の手配数量や時期を算出する。",
     "questionText": "MRPの特徴はどれか。",
-    "originalImage": "./assets/questions/r6/q54-original.png",
     "comicImage": "./assets/comics/r6/q54-comic.png",
     "choices": [
       {
@@ -1020,10 +939,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 56,
     "category": "ビジネスインダストリ",
-    "title": "HRテック（人事×IT）",
-    "summary": "AIやビッグデータ解析などのICTで人事業務の効率化と社員満足度の向上を図る。",
     "questionText": "HRテックの説明はどれか。",
-    "originalImage": "./assets/questions/r6/q56-original.png",
     "comicImage": "./assets/comics/r6/q56-comic.png",
     "choices": [
       {
@@ -1059,10 +975,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 57,
     "category": "企業活動",
-    "title": "在庫補充量の計算",
-    "summary": "先週と今週の販売量の平均を予測量とし、安全在庫10%を加え、現在庫を引く。",
     "questionText": "X社では，(1)～(4)に示す算定方式で在庫補充量を決定している。第n週の週末時点での在庫量をB[n]，第n週の販売量をC[n]としたとき，第n週の週末に発注する在庫補充量の算出式はどれか。ここで，nは3以上とする。\n〔在庫補充量の算定方式〕\n(1) 週末ごとに在庫補充量を算出し，発注を行う。在庫は翌週の月曜日に補充される。\n(2) 在庫補充量は，翌週の販売予測量から現在の在庫量を引き，安全在庫量を加えて算出する。\n(3) 翌週の販売予測量は，先週の販売量と今週の販売量の平均値とする。\n(4) 安全在庫量は，翌週の販売予測量の10%とする。",
-    "originalImage": "./assets/questions/r6/q57-original.png",
     "comicImage": "./assets/comics/r6/q57-comic.png",
     "choices": [
       {
@@ -1098,10 +1011,7 @@ window.FE_V2_QUESTIONS = [
     "yearLabel": "令和6年度",
     "number": 58,
     "category": "企業活動",
-    "title": "散布図と相関係数",
-    "summary": "散布図が右肩下がりなら負の相関がある。",
     "questionText": "図は，製品の製造上のある要因の値xと品質特性の値yとの関係をプロットしたものである。この図から読み取れることはどれか。",
-    "originalImage": "./assets/questions/r6/q58-original.png",
     "comicImage": "./assets/comics/r6/q58-comic.png",
     "choices": [
       {
@@ -1128,6 +1038,7 @@ window.FE_V2_QUESTIONS = [
       "イ：xからyを推定する回帰式と、その逆は一般に異なる。",
       "ウ：正の相関なら右肩上がりの傾向になる。",
       "覚え方：右肩上がり＝正、右肩下がり＝負。相関だけでは因果関係は断定できない。"
-    ]
+    ],
+    "figure": "./assets/questions/r6/q58-figure.png"
   }
 ];
