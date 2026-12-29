@@ -15,6 +15,25 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 .primary{border:0;background:#2563eb;color:white;border-radius:10px;padding:13px 22px;font-weight:800;margin-top:15px}.primary:disabled{opacity:.45;cursor:not-allowed}.result{margin-top:24px;border-top:2px dashed var(--line);padding-top:20px}.result[hidden]{display:none}.result-box{padding:18px;border-radius:11px;background:#e9f9ee;border:1px solid #a4ddb4}.result-box.wrong{background:#fff0ee;border-color:#ffc2bd}.result-box h3{margin:0 0 5px;font-size:21px}.comic{margin:22px 0}.comic h3{font-size:19px}.comic img{max-width:100%;display:block;margin:auto;border-radius:13px;border:1px solid var(--line);background:white}.points{padding:16px 24px;background:#f8faff;border-radius:11px;line-height:1.9}.small{font-size:12px;color:var(--muted)}.stats{font-size:13px;color:#eaf1ff}
 @media(max-width:730px){.cols{grid-template-columns:1fr}.sidebar{padding:12px}.sidebar h2{margin-bottom:8px}.question-item{margin-bottom:6px}header{padding:20px}.layout{margin-top:16px}}
 [hidden]{display:none!important}.test-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.test-status{padding:14px 18px;margin:0 0 16px;border-radius:12px;border:1px solid #a4c3ff;background:#e9f0ff;color:#183a70;font-weight:700}.test-controls .primary{margin:0}.test-controls button:disabled,.question-item:disabled{opacity:.55;cursor:default}.result-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.next{background:#163c89}
+#open-log,#log button{background:white;color:#204889;border:1px solid #d6e1f4;border-radius:9px;padding:8px 10px;font-weight:700}
+#open-log{margin-top:14px}
+#log{width:min(510px,96vw);padding:14px;border:0;border-radius:18px;color:var(--ink);max-height:90dvh}
+#log::backdrop{background:#101c3966}
+#log>div{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:12px}
+#log strong{margin-right:auto}
+#days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#days span,#log small{font-size:12px;color:#546682}
+#days button{padding:4px 0;min-height:46px;border-color:transparent;font-size:14px}
+#days .recorded{background:#e2edff}
+#days button[aria-current]{border-color:#2460b9}
+#days button:hover,#days button[aria-pressed=true]{background:#214f9e;color:white}
+#days small{display:block;color:inherit;font-size:10px}
+#day-title{font-size:16px;margin-bottom:6px}
+#attempts{margin-bottom:14px;font-size:14px;line-height:1.65}
+#attempts article{border-top:1px solid #dee5ef;padding:10px 0;overflow-wrap:anywhere}
+#attempts b{color:#137453}
+#attempts b.wrong{color:#ad3523}
+#attempts p{margin:4px 0;white-space:pre-line}
 </style>
 </head>
 <body>
@@ -23,6 +42,14 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 <h1>📘 基本情報試験Ver2</h1>
 <p>問題文を読んで回答し、回答を確定した後に正解と漫画図解を見る復習モード。年度・問題番号から探せます。</p>
 <div id="stats" class="stats">回答状況を読み込み中</div>
+<button id="open-log">学習カレンダー</button>
+<dialog id="log" aria-label="学習カレンダー">
+ <div><strong>学習カレンダー</strong><button id="today">今日</button><button id="close-log">閉じる</button></div>
+ <div><button id="prev-month">前月</button><b id="month"></b><button id="next-month">翌月</button></div>
+ <section id="days"></section>
+ <section aria-live="polite"><h3 id="day-title"></h3><section id="attempts"></section></section>
+ <small>このブラウザで記録開始後に回答した履歴を表示します。</small>
+</dialog>
 </header>
 <div class="layout">
 <div class="toolbar">
@@ -41,7 +68,7 @@ header{background:linear-gradient(130deg,#12213f,#264d99);color:#fff;padding:24p
 <img id="question-image" alt="問題の図" hidden>
 </section>
 <section class="quiz">
-<div class="quiz-head"><h3>回答を選ぶ</h3><button type="button" id="shuffle" class="shuffle">↻ 選択肢をシャッフル</button></div>
+<p hidden role="alert" id="save-warning">今回の学習履歴を保存できませんでした。</p><div class="quiz-head"><h3>回答を選ぶ</h3><button type="button" id="shuffle" class="shuffle">↻ 選択肢をシャッフル</button></div>
 <p class="quiz-note">選択肢を1つ選ぶと、その場で回答が確定し、正解と漫画解説を表示します。</p>
 <div class="choices" id="choices"></div>
 
@@ -65,6 +92,74 @@ const key="study-app-fe-version2-answers";
 let history={};try{history=JSON.parse(localStorage.getItem(key)||"{}")||{};}catch(e){history={};}
 let current=null,selected=null,shuffled=[],answered=false,test=null;
 const el=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const dayKey=d=>key+"-day-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+function readDay(date){
+ const rows=JSON.parse(localStorage.getItem(dayKey(date))||"[]");
+ if(!Array.isArray(rows))throw Error("履歴の形式が不正です");
+ return rows;
+}
+function recordAnswer(ok){
+ const now=new Date();
+ try{
+  const rows=readDay(now);
+  rows.push({id:current.id,time:pad(now.getHours())+":"+pad(now.getMinutes()),ok,selected,mode:test?"年度別テスト":"復習"});
+  localStorage.setItem(dayKey(now),JSON.stringify(rows));
+  el("save-warning").hidden=true;
+ }catch(e){el("save-warning").hidden=false;}
+}
+function node(tag,text){
+ const n=document.createElement(tag);
+ n.textContent=text;
+ return n;
+}
+let shown;
+function showDay(date){
+ shown=date;
+ const y=date.getFullYear(),m=date.getMonth(),day=date.getDate();
+ const days=el("days"),list=el("attempts");
+ el("month").textContent=y+"年"+(m+1)+"月";
+ days.replaceChildren();
+ list.replaceChildren();
+ for(const name of "日月火水木金土")days.append(node("span",name));
+ const today=dayKey(new Date());
+ let entries=[];
+ try{
+  for(let i=1;i<=new Date(y,m+1,0).getDate();i++){
+   const d=new Date(y,m,i),rows=readDay(d),btn=node("button",i);
+   if(i===1)btn.style.gridColumnStart=String(d.getDay()+1);
+   if(i===day)entries=rows;
+   btn.setAttribute("aria-pressed",String(i===day));
+   if(dayKey(d)===today)btn.setAttribute("aria-current","date");
+   if(rows.length){
+    btn.className="recorded";
+    btn.append(node("small",rows.length+"回"));
+   }
+   btn.onclick=()=>{showDay(d);days.querySelector('[aria-pressed=true]').focus({preventScroll:true});};
+   days.append(btn);
+  }
+ }catch(e){
+  el("day-title").textContent="履歴を読み込めませんでした。ブラウザの保存設定をご確認ください。";
+  return;
+ }
+ el("day-title").textContent=(m+1)+"月"+day+"日 · "+new Set(entries.map(r=>r.id)).size+"問 / "+entries.length+"回回答 · "+entries.filter(r=>r.ok).length+"回正解";
+ if(!entries.length)list.textContent="この日の回答はありません。";
+ for(const row of entries.reverse()){
+  const q=qs.find(item=>item.id===row.id);
+  const card=document.createElement("article"),status=node("b",row.ok?"正解":"不正解");
+  if(!row.ok)status.className="wrong";
+  card.append(row.time+"　"+(q?q.yearLabel+" 第"+q.number+"問":row.id)+"　",status);
+  const meta=[row.mode,q?.category,"回答 "+row.selected].filter(Boolean).join(" · ");
+  card.append(document.createElement("br"),node("small",meta),node("p",q?.questionText||""));
+  list.append(card);
+ }
+}
+el("open-log").onclick=()=>{showDay(new Date());el("log").showModal();el("log").scrollTop=0;};
+el("close-log").onclick=()=>el("log").close();
+el("today").onclick=()=>showDay(new Date());
+for(const [id,delta] of [["prev-month",-1],["next-month",1]]){
+ el(id).onclick=()=>showDay(new Date(shown.getFullYear(),shown.getMonth()+delta,1));
+}
 function shuffle(arr){const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]];}return x;}
 function stats(){const attempted=qs.filter(q=>history[q.id]?.attempts>0);const ok=attempted.filter(q=>history[q.id].lastCorrect).length;el("stats").textContent="収録 "+qs.length+" 問 · 回答済み "+attempted.length+" 問 · 直近の正答率 "+(attempted.length?Math.round(ok/attempted.length*100)+"%":"—");}
 function filters(){for(const yr of [...new Set(qs.map(q=>q.year))].sort((a,b)=>b-a)){const q=qs.find(q=>q.year===yr);const o=document.createElement("option");o.value=String(yr);o.textContent=q.yearLabel;el("year").append(o);}for(const cat of [...new Set(qs.map(q=>q.category))].sort()){const o=document.createElement("option");o.value=cat;o.textContent=cat;el("category").append(o);}}
@@ -79,7 +174,7 @@ function choose(q){current=q;el("badge").textContent=q.yearLabel+" · "+q.catego
  if(q.figure)img.src=q.figure;
  else img.removeAttribute("src");
  restart();renderList();updateTest();if(location.hash.slice(1)!==q.id)window.history.replaceState(null,"","#"+q.id);}
-function gradeAnswer(chosen){if(!current||answered)return;selected=chosen;answered=true;const ok=selected===current.correctId;if(test&&!test.finished)test.answers[current.id]=ok;const prev=history[current.id]||{attempts:0};history[current.id]={attempts:prev.attempts+1,lastCorrect:ok,lastSelected:selected};try{localStorage.setItem(key,JSON.stringify(history));}catch(e){};stats();renderList();drawChoices();el("shuffle").disabled=true;el("result-status").textContent=ok?"✅ 正解！":"❌ 不正解。漫画で復習しましょう";el("result-box").classList.toggle("wrong",!ok);const right=current.choices.find(c=>c.id===current.correctId);el("correct").textContent="正解："+right.id+"（"+right.text+"）";const ci=el("comic-image"),pending=el("comic-pending");pending.hidden=true;ci.hidden=false;ci.onerror=()=>{ci.hidden=true;pending.hidden=false;};ci.onload=()=>{ci.hidden=false;pending.hidden=true;};ci.src=current.comicImage;const list=el("explanation");list.replaceChildren();for(const s of current.explanation){const li=document.createElement("li");li.textContent=s;list.append(li);}el("result").hidden=false;updateTest();el("result").scrollIntoView({behavior:"smooth",block:"start"});}
+function gradeAnswer(chosen){if(!current||answered)return;selected=chosen;answered=true;const ok=selected===current.correctId;if(test&&!test.finished)test.answers[current.id]=ok;recordAnswer(ok);const prev=history[current.id]||{attempts:0};history[current.id]={attempts:prev.attempts+1,lastCorrect:ok,lastSelected:selected};try{localStorage.setItem(key,JSON.stringify(history));}catch(e){};stats();renderList();drawChoices();el("shuffle").disabled=true;el("result-status").textContent=ok?"✅ 正解！":"❌ 不正解。漫画で復習しましょう";el("result-box").classList.toggle("wrong",!ok);const right=current.choices.find(c=>c.id===current.correctId);el("correct").textContent="正解："+right.id+"（"+right.text+"）";const ci=el("comic-image"),pending=el("comic-pending");pending.hidden=true;ci.hidden=false;ci.onerror=()=>{ci.hidden=true;pending.hidden=false;};ci.onload=()=>{ci.hidden=false;pending.hidden=true;};ci.src=current.comicImage;const list=el("explanation");list.replaceChildren();for(const s of current.explanation){const li=document.createElement("li");li.textContent=s;list.append(li);}el("result").hidden=false;updateTest();el("result").scrollIntoView({behavior:"smooth",block:"start"});}
 el("shuffle").onclick=()=>{if(!current||answered||shuffled.length<2)return;
  let next;
  do {next=shuffle(shuffled);} while(next.every((opt,i)=>opt===shuffled[i]));
